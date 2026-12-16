@@ -109,7 +109,7 @@ def _perplexity(key, query, n, news, days):
     if days:
         body["search_recency_filter"] = {1: "day", 7: "week", 30: "month"}.get(days, "week")
     data = _send("perplexity", "POST", "https://api.perplexity.ai/search", json=body,
-                 headers={"Authorization": f"Bearer {key}"})
+                 headers={"Authorization": f"Bearer {key}", "X-Pplx-Integration": "langchain-examples"})
     return [Result(r.get("title", ""), r.get("url", ""), r.get("snippet", ""), r.get("date") or "")
             for r in data.get("results", [])][:n]
 
